@@ -1,0 +1,309 @@
+/**
+ * Стили компонентов калькулятора
+ */
+
+/* Индикатор шагов */
+.step-indicator {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding: 0 10px;
+}
+
+.step-indicator .step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  color: #6c757d;
+  font-weight: bold;
+  margin-bottom: 8px;
+  transition: all var(--transition-speed) ease;
+}
+
+.step-indicator .step-label {
+  display: block;
+  font-size: 0.875rem;
+  color: #6c757d;
+  transition: color var(--transition-speed) ease;
+}
+
+.step-indicator.active .step-number {
+  background-color: var(--primary-color);
+  color: white;
+  transform: scale(1.1);
+}
+
+.step-indicator.active .step-label {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.step-indicator.completed .step-number {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.step-indicator.completed .step-label {
+  color: var(--success-color);
+}
+
+/* Карточки материалов */
+.material-card {
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  border: 2px solid transparent;
+}
+
+.material-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-hover-shadow);
+  border-color: var(--primary-color);
+}
+
+.material-card.selected {
+  background-color: var(--selected-bg);
+  border-color: var(--selected-border);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.material-card .card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Карточки процессов */
+.process-card {
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  border: 2px solid transparent;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-hover-shadow);
+  border-color: var(--primary-color);
+}
+
+.process-card.selected {
+  background-color: var(--selected-bg);
+  border-color: var(--selected-border);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.process-card .card-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+/* Карточки толщины */
+.thickness-card {
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  border: 2px solid transparent;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thickness-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-hover-shadow);
+  border-color: var(--primary-color);
+}
+
+.thickness-card.selected {
+  background-color: var(--selected-bg);
+  border-color: var(--selected-border);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.thickness-card .card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+/* Карточки газов */
+.gas-card {
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  border: 2px solid transparent;
+}
+
+.gas-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-hover-shadow);
+  border-color: var(--primary-color);
+}
+
+.gas-card.selected {
+  background-color: var(--selected-bg);
+  border-color: var(--selected-border);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.gas-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Анимация появления контента */
+#step-content {
+  animation: fadeIn var(--transition-speed) ease-in-out;
+}
+
+/* Стили для информационной карточки результата */
+.card-header.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+/* Бейджи для характеристик */
+.badge {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 576px) {
+  .step-indicator {
+    padding: 0 4px;
+  }
+
+  .step-indicator .step-number {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+  
+  .step-indicator .step-label {
+    font-size: 0.7rem;
+    line-height: 1.1;
+  }
+  
+  .process-card {
+    min-height: 90px;
+  }
+  
+  .process-card .card-title {
+    font-size: 1.3rem;
+  }
+  
+  .material-card .card-title {
+    font-size: 1.1rem;
+  }
+
+  .thickness-card {
+    min-height: 90px;
+  }
+
+  .thickness-card .card-title {
+    font-size: 1.2rem;
+  }
+
+  .gas-card .card-title {
+    font-size: 1.05rem;
+  }
+
+  .material-card .card-body,
+  .process-card .card-body,
+  .thickness-card .card-body,
+  .gas-card .card-body {
+    padding: 0.75rem;
+  }
+
+  .btn {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .btn-back,
+  .btn-reset {
+    width: 100%;
+  }
+
+  .btn-reset + .btn-back {
+    margin-top: 0.5rem;
+  }
+
+  .btn-back.ms-2 {
+    margin-left: 0 !important;
+  }
+}
+
+/* Улучшение доступности */
+.material-card:focus,
+.process-card:focus,
+.thickness-card:focus,
+.gas-card:focus {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Плавные переходы для всех интерактивных элементов */
+button, .card {
+  transition: all var(--transition-speed) ease;
+}
+
+/* Visit counter */
+.visit-counter {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  color: #6c757d;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1030;
+}
+
+.visit-counter i {
+  color: #0d6efd;
+}
+
+/* Half-colored thumbs-up icon */
+.thumb-half {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.thumb-half i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 1em;
+}
+
+.thumb-half-left {
+  color: #198754;
+  clip-path: inset(0 50% 0 0);
+}
+
+.thumb-half-right {
+  color: #ffc107;
+  clip-path: inset(0 0 0 50%);
+}

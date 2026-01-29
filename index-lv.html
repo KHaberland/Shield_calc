@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+</head>
+<body data-lang="lv">
+  <script>
+    (function() {
+      try {
+        localStorage.setItem('shield_calc_lang', 'lv');
+      } catch (e) {}
+      if (!location.pathname.endsWith('index.html')) {
+        location.replace('index.html');
+      }
+    })();
+  </script>
+</body>
+</html>
