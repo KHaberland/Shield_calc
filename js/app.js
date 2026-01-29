@@ -97,16 +97,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const updateVisitCounter = (lang, increment) => {
-    const storageKey = `shield_calc_visits_${lang}`;
-    const current = Number.parseInt(safeGetItem(storageKey), 10) || 0;
-    const nextValue = increment ? current + 1 : current;
+  const updateVisitCounter = (increment) => {
+    const totalKey = 'shield_calc_visits_total';
+    const uniqueKey = 'shield_calc_visits_unique';
+    const lastVisitKey = 'shield_calc_last_visit_ts';
+    const uniqueWindowHours = 24;
+    const uniqueWindowMs = uniqueWindowHours * 60 * 60 * 1000;
+    const now = Date.now();
+    const currentTotal = Number.parseInt(safeGetItem(totalKey), 10) || 0;
+    const currentUnique = Number.parseInt(safeGetItem(uniqueKey), 10) || 0;
+    const lastVisitTs = Number.parseInt(safeGetItem(lastVisitKey), 10) || 0;
+    const nextTotal = increment ? currentTotal + 1 : currentTotal;
+    const isUnique = increment && (now - lastVisitTs >= uniqueWindowMs);
+    const nextUnique = isUnique ? currentUnique + 1 : currentUnique;
     if (increment) {
-      safeSetItem(storageKey, String(nextValue));
+      safeSetItem(totalKey, String(nextTotal));
+      if (isUnique) {
+        safeSetItem(uniqueKey, String(nextUnique));
+      }
+      safeSetItem(lastVisitKey, String(now));
     }
     const counterElement = document.getElementById('visit-counter-value');
     if (counterElement) {
-      counterElement.textContent = String(nextValue);
+      counterElement.textContent = String(nextTotal);
     }
   };
 
@@ -116,9 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
     updateStaticText();
     markActiveLang();
     updateEditorLabels();
-    updateVisitCounter(resolvedLang, incrementVisit);
+    updateVisitCounter(incrementVisit);
     rerenderCurrentStep();
   };
+
 
   const rerenderCurrentStep = () => {
     if (!window.ui) return;
@@ -162,12 +176,12 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       const nextLang = normalizeLang(button.dataset.lang);
       if (!nextLang || nextLang === resolvedLang) return;
-      applyLanguageSwitch(nextLang, true);
+      applyLanguageSwitch(nextLang, false);
     });
   });
   
   // Visit counter (per-language)
-  updateVisitCounter(resolvedLang, true);
+  updateVisitCounter(true);
 
   console.log('Калькулятор выбора защитного газа инициализирован');
 });
